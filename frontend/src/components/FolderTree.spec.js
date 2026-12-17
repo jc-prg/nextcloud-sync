@@ -113,4 +113,20 @@ describe('FolderTree', () => {
     expect(browseApi.list).toHaveBeenLastCalledWith(2, '/')
     expect(names(w)).toEqual(['A', 'B'])
   })
+
+  it('does not submit a surrounding form when expanding or selecting', async () => {
+    const onSubmit = vi.fn((e) => e.preventDefault())
+    const host = {
+      components: { FolderTree },
+      template: '<form @submit="onSubmit"><FolderTree :account-id="1" /></form>',
+      methods: { onSubmit },
+    }
+    const w = mount(host, { attachTo: document.body })
+    await flushPromises()
+    for (const btn of w.findAll('button')) expect(btn.attributes('type')).toBe('button')
+    await toggle(w, 'A')
+    await node(w, 'A1').find('.folder-btn').trigger('click')
+    expect(onSubmit).not.toHaveBeenCalled()
+    w.unmount()
+  })
 })

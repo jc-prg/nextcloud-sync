@@ -118,7 +118,7 @@ function name(path) {
     </div>
     <div v-else-if="error" class="sf-state sf-error">
       <span>⚠ {{ error }}</span>
-      <button class="btn btn-ghost btn-sm" @click="load">Retry</button>
+      <button type="button" class="btn btn-ghost btn-sm" @click="load">Retry</button>
     </div>
     <div v-else-if="tree.length === 0" class="sf-state sf-empty">
       No subfolders

@@ -121,7 +121,7 @@ function errMsg(err) {
 
     <div v-else-if="rootError" class="tree-error">
       <span>⚠ {{ rootError }}</span>
-      <button class="btn btn-ghost btn-sm" @click="loadRoot">Retry</button>
+      <button type="button" class="btn btn-ghost btn-sm" @click="loadRoot">Retry</button>
     </div>
 
     <div v-else-if="nodes.length === 0" class="tree-empty">
@@ -136,6 +136,7 @@ function errMsg(err) {
       :style="{ paddingLeft: `${node.depth * 16 + 8}px` }"
     >
       <button
+        type="button"
         class="expand-btn"
         :class="{ expanded: node.expanded, loading: node.loading }"
         @click.stop="toggle(node)"
@@ -147,12 +148,12 @@ function errMsg(err) {
         </svg>
       </button>
 
-      <button class="folder-btn" @click="select(node)">
+      <button type="button" class="folder-btn" @click="select(node)">
         <span class="folder-icon">{{ node.expanded ? '📂' : '📁' }}</span>
         <span class="folder-name">{{ node.name }}</span>
       </button>
 
-      <button v-if="node.expanded" class="refresh-btn btn-ghost btn btn-icon btn-sm" title="Refresh" @click.stop="refresh(node)">
+      <button v-if="node.expanded" type="button" class="refresh-btn btn-ghost btn btn-icon btn-sm" title="Refresh" @click.stop="refresh(node)">
         ↺
       </button>
 
